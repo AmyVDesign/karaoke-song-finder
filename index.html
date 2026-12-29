@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Song Finder</title>
+<meta name="theme-color" content="#FDFCFA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Song Finder">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--site-bg:#FDFCFA;--site-bg-alt:#F7F5F1;--site-border:#E8E5DF;--site-text:#111111;--site-muted:#6B6B6B;--h:#DB00A4;--h-dark:#850063;--h-light:#FCEEF8;--grad:linear-gradient(135deg,#DB00A4 0%,#9D3CFF 40%,#146AFF 70%,#20E3FF 100%);--grad-btn:linear-gradient(135deg,#DB00A4 0%,#9D3CFF 55%,#146AFF 100%);
+--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--mono:"Space Grotesk",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body[data-hue="p"]{--h:#9D3CFF;--h-dark:#47008F;--h-light:#F5EEFC}
+body[data-hue="b"]{--h:#146AFF;--h-dark:#002F80;--h-light:#E8F0FC}
+body[data-hue="c"]{--h:#007F9F;--h-dark:#004E63;--h-light:#E9F8FB}
+body{margin:0;background:var(--site-bg);color:var(--site-text);font-family:var(--sans);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--h-dark);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.label{font-family:var(--mono);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--h-dark)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.grad{height:4px;background:var(--grad);padding-top:env(safe-area-inset-top);box-sizing:content-box}
+header{padding-top:32px;padding-bottom:16px}
+h1{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:32px;line-height:40px;margin:4px 0 4px}
+.sub{color:var(--site-muted);font-size:14px;line-height:20px;margin:0}
+</style>
+<div class="grad" aria-hidden="true"></div>
+<header class="wrap">
+  <div class="label">Acesonic KOD-6888</div>
+  <h1>Song Finder</h1>
+  <p class="sub" id="count">Loading the song list…</p>
+</header>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--site-border);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+.tabs{display:flex}
+.tab{flex:1;min-height:56px;font-weight:500;font-size:12px;line-height:16px;color:var(--site-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.tab .ic{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tab[aria-selected="true"]{color:var(--h-dark);font-weight:700}
+.tab[aria-selected="true"] .ic{background:var(--grad-btn);color:#fff}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" id="tab-find" data-tab="find" aria-selected="true"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span>Search</span></button>
+      <button class="tab" role="tab" id="tab-picks" data-tab="picks" aria-selected="false"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Best picks</span></button>
+      <button class="tab" role="tab" id="tab-mylist" data-tab="mylist" aria-selected="false"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>My list <span id="favcount"></span></span></button>
+    </div>
+  </div>
+</div>
+
+<style>
+main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.stick{position:sticky;top:0;z-index:5;background:var(--site-bg);padding:8px 0}
+.searchbox{position:relative}
+.searchbox input{width:100%;height:48px;border:2px solid var(--h);border-radius:24px;background:#fff;padding:0 48px 0 48px;font:400 16px/24px var(--sans);color:var(--site-text);-webkit-appearance:none;appearance:none}
+.searchbox input::placeholder{color:var(--site-muted)}
+.searchbox svg.mag{position:absolute;left:16px;top:14px;color:var(--site-muted)}
+.clear{position:absolute;right:2px;top:2px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--site-muted)}
+.modes{display:flex;gap:8px;margin:12px 0 0}
+.chip{position:relative;height:32px;padding:0 12px;border:1px solid var(--site-border);border-radius:8px;background:#fff;font-weight:500;font-size:14px;line-height:20px;color:var(--site-text);white-space:nowrap}
+.chip::after{content:"";position:absolute;inset:-8px -4px}
+.chip[aria-pressed="true"]{background:var(--h-light);border-color:var(--h);color:var(--h-dark)}
+.hint{color:var(--site-muted);font-size:14px;line-height:20px;margin:8px 0 0}
+.hint:empty{display:none}
+.card{background:#fff;border:1px solid var(--site-border);border-radius:16px;padding:16px;margin-top:16px}
+.card h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:22px;line-height:28px;margin:0 0 8px}
+.card .btn{margin-top:8px}
+.card>:last-child{margin-bottom:0}
+.card p{margin:0 0 8px;color:var(--site-muted);font-size:14px;line-height:20px}
+.btn{height:48px;width:100%;padding:0 24px;border-radius:24px;background:var(--grad-btn);color:#fff;font-weight:700;font-size:14px;line-height:20px}
+.btn.ghost{background:var(--h-light);color:var(--h-dark)}
+</style>
+<main class="wrap">
+
+<section id="view-find" role="tabpanel" aria-labelledby="tab-find">
+  <div class="stick">
+  <div class="searchbox">
+    <svg class="mag" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Song title or artist" aria-label="Search by song title or artist">
+    <button class="clear" id="clear" aria-label="Clear search" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="modes" role="group" aria-label="Search in">
+    <button class="chip" data-mode="all" aria-pressed="true">Both</button>
+    <button class="chip" data-mode="title" aria-pressed="false">Title only</button>
+    <button class="chip" data-mode="artist" aria-pressed="false">Artist only</button>
+    <button class="chip" data-mode="lyrics" aria-pressed="false">Lyrics</button>
+  </div>
+  <button class="btn" id="lyricgo" hidden>Find the song</button>
+  </div>
+  <p class="hint" id="status" aria-live="polite"></p>
+  <ul class="list" id="results"></ul>
+  <div id="lyricout" hidden></div>
+  <button class="btn ghost" id="more" hidden>Show more</button>
+  <div class="card" id="start">
+    <h2>How to use it</h2>
+    <p>Type part of a song title or an artist name. Then enter the song number on the karaoke machine.</p>
+    <p>Tap an artist name to see all songs by that artist. Tap the star to save a song to My list.</p>
+    <p>Only know a few words? Tap Lyrics, type the words, then tap Find the song.</p>
+    <p>Some songs have more than one number. The app shows the newest Video number and the newest Standard number. Tap "older" to see the rest. Each number is a karaoke version with lyrics on screen. Video is most likely the real music video. Standard is most likely a plain karaoke background. This is not confirmed on the machine yet.</p>
+    <button class="btn" id="random">Pick a random song</button>
+  </div>
+</section>
+
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--site-bg)}
+.cats .chip{border-color:var(--ch);color:var(--chd)}
+.cats .chip[aria-pressed="true"]{background:var(--ch);border-color:var(--ch);color:#fff}
+.cats::-webkit-scrollbar{display:none}
+.note{color:var(--site-muted);font-size:12px;line-height:16px;margin:4px 0 0}
+</style>
+<section id="view-picks" role="tabpanel" aria-labelledby="tab-picks" hidden>
+  <div class="cats" id="cats" role="group" aria-label="Pick a category"></div>
+  <p class="note">Well-known karaoke favorites, chosen by Claude. Every song here is in the KOD-6888 list.</p>
+  <ul class="list" id="picklist"></ul>
+</section>
+
+<section id="view-mylist" role="tabpanel" aria-labelledby="tab-mylist" hidden>
+  <p class="note" id="mynote">Saved on this phone only.</p>
+  <ul class="list" id="favlist"></ul>
+  <div class="card" id="myempty">
+    <h2>No saved songs yet</h2>
+    <p>Tap the star next to a song to save it here. Use it to line up your songs before your turn.</p>
+  </div>
+</section>
+
+<style>
+.list{list-style:none;margin:8px 0 16px;padding:0}
+#more{margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid var(--site-border)}
+.meta{flex:1;min-width:0}
+.t{font-weight:600;font-size:16px;line-height:24px;overflow-wrap:anywhere}
+.a{display:inline-block;text-align:left;color:var(--site-muted);font-size:14px;line-height:20px;padding:0;text-decoration:underline;text-decoration-color:var(--site-border);text-underline-offset:3px;overflow-wrap:anywhere;position:relative}
+.a::after{content:"";position:absolute;inset:-4px 0 -12px}
+.nums{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.num{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:8px;background:var(--h-light);color:var(--h-dark);white-space:nowrap}
+.num.two{background:#fff;box-shadow:inset 0 0 0 1px var(--site-border);color:var(--site-text)}
+.n{font-family:var(--mono);font-weight:700;font-size:20px;line-height:24px;letter-spacing:.02em}
+.morebtn{height:32px;padding:0 4px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);position:relative}
+.morebtn::after{content:"";position:absolute;inset:-8px -4px}
+.extra{display:contents}
+.links{margin-left:auto;display:flex;gap:16px}
+.links a{display:inline-flex;align-items:center;gap:4px;height:32px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;inset:-8px -4px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+#lyricgo{margin-top:12px}
+.cand{font-family:var(--sans);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark);margin:24px 0 0}
+.cand+.list{margin-top:0}
+.k{font-family:var(--sans);font-weight:700;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+.num.two .k{color:var(--site-muted)}
+.fav{flex:none;width:48px;height:48px;margin:-4px -12px -4px 0;border-radius:24px;display:grid;place-items:center;color:var(--site-muted)}
+.fav[aria-pressed="true"]{color:var(--h)}
+.fav[aria-pressed="true"] svg{fill:var(--h)}
+mark{background:var(--h-light);color:inherit;border-radius:4px;padding:0}
+
+</style>
+</main>
+
+<script>
+const PICKS={"Crowd favorites":[["Don't Stop Believin'","Journey","175083 79145725"],["Sweet Caroline","Neil Diamond","79208835"],["Bohemian Rhapsody","Queen","144931 79209678"],["Livin' On A Prayer","Bon Jovi","196632 79201578"],["I Want It That Way","Backstreet Boys","190022 79200829"],["Mr Brightside","The Killers","154624 175896 178315 79148467 79212442"],["Dancing Queen","ABBA","140057 79200156 79250520"],["Wonderwall","Oasis","178182 79209046"],["Friends In Low Places","Garth Brooks","170967 79204589"],["I Will Survive","Gloria Gaynor","141602 79205007"],["Hey Jude","The Beatles","199476 79211963"],["Piano Man","Billy Joel","194232 79201215"],["Total Eclipse Of The Heart","Bonnie Tyler","140654 79201617"],["Wannabe","Spice Girls","195039 79211207"],["Love Shack","B 52's","79200781"],["Girls Just Want To Have Fun","Cyndi Lauper","193573 79202891"],["Uptown Funk","Bruno Mars","79114278"],["Since U Been Gone","Kelly Clarkson","142223 79206828"],["Before He Cheats","Carrie Underwood","140821 79202107"],["Don't Stop Me Now","Queen","174606 79165989"],["Take On Me","A-Ha","174868 79200255"],["Africa","Toto","193636 79213268"],["Valerie","Amy Winehouse","79103442"],["You're So Vain","Carly Simon","140796 79202068"],["Summer Nights","Grease","79137188"],["Y.M.C.A.","Village People","195062 79183809"],["I Love Rock 'n' Roll","Joan Jett","79143421"],["Shout","The Isley Brothers","79231169"]],"Easy to sing":[["Ring Of Fire","Johnny Cash","195316 79206437"],["These Boots Are Made For Walkin'","Nancy Sinatra","79208738"],["Brown Eyed Girl","Van Morrison","175056 79213920"],["Stand By Me","Ben E King","175635 79108732 79201022"],["Margaritaville","Jimmy Buffett","79206039"],["Twist & Shout","The Beatles","193754 79212012 79230223"],["Wild Thing","Troggs","79182387"],["Build Me Up Buttercup","The Foundations","79212309 79231378"],["Lean On Me","Bill Withers","170283 79201130"],["Folsom Prison Blues","Johnny Cash","79206423"],["Take Me Home, Country Roads","John Denver","153359 79206293"],["Royals","Lorde","191406 79152588"],["Riptide","Vance Joy","191756 79183453"],["You Belong With Me","Taylor Swift","154344 174655 79211750"],["Santeria","Sublime","143927 79211501"],["Bad Moon Rising","Creedence Clearwater Revival","147841 79202808"],["Three Little Birds","Bob Marley","79201452"],["Ho Hey","Lumineers","79153239"],["Closing Time","Semisonic","143743 79210789"],["All Star","Smash Mouth","191944 79211068 79250524"],["Shake It Off","Taylor Swift","193002 79178559"],["Love Me Do","The Beatles","193959 79211980"],["Hound Dog","Elvis Presley","198429 79203996"],["Blue Suede Shoes","Elvis Presley","197259 79203978"],["La Bamba","Ritchie Valens","79210252"],["Yellow Submarine","The Beatles","197281 79212018"],["Louie Louie","The Kingsmen","79212447 79212448"],["Stuck In The Middle With You","Stealers Wheel","79211266"]],"Duets":[["Shallow","Lady Gaga, Bradley Cooper","199616"],["Islands In The Stream","Kenny Rogers","79148172"],["Don't Go Breaking My Heart","Elton John","79203907"],["You're The One That I Want","Grease","79137210"],["Summer Nights","Grease","79137188"],["I Got You Babe","Cher Sonny","79211144"],["Endless Love","Lionel Richie","79151705"],["(I've Had) The Time Of My Life","Bill Medley, Jennifer Warnes","79109369"],["Under Pressure","Queen","79166098"],["A Whole New World","Aladdin","79101839"],["Jackson","Johnny Cash","79144808"],["Ain't No Mountain High Enough","Marvin Gaye, Tammi Terrell","172243 79230032"],["Picture","Kid Rock, Sheryl Crow","195609 79148390"],["Need You Now","Lady Antebellum","148385 79149570"],["Somebody That I Used To Know","Gotye, Kimbra","191698 79137025"],["Lucky","Jason Mraz, Colbie Caillat","79141605"],["Just Give Me A Reason","Pink, Nate Ruess","79164799"],["Senorita","Shawn Mendes, Camila Cabello","171689 79172904"],["Dilemma","Nelly","79160370"],["No Air","Jordin Sparks","142046 79145490"],["Stop Draggin' My Heart Around","Stevie Nicks, Tom Petty","79211396"],["Leather And Lace","Stevie Nicks, Don Henley","179436 79211395"],["Empire State Of Mind","Jay Z, Alicia Keys","190360 79141692"],["Don't You Want Me","Human League","79139413"],["Love Shack","B 52's","79200781"],["Up Where We Belong","Joe Cocker, Jennifer Warnes","198389 79206151"],["Baby It's Cold Outside","Dean Martin","79123414 79123415"],["Promiscuous","Nelly Furtado","79160477"],["Telephone","Lady Gaga","79149737"]],"Big voice":[["I Will Always Love You","Whitney Houston","172211 79214188"],["My Heart Will Go On","Celine Dion","177218 79202172"],["Rolling In The Deep","Adele","191513 79101133"],["Someone Like You","Adele","179606 79101174"],["All By Myself","Celine Dion","178173 79202147"],["Alone","Heart","141689 79205352"],["Respect","Aretha Franklin","145401 79200698"],["I Wanna Dance With Somebody","Whitney Houston","79214187"],["Listen","Beyonce","172072 79109114"],["Chandelier","Sia","192148 79173488"],["Because Of You","Kelly Clarkson","174799 79206819"],["Hero","Mariah Carey","79207905"],["Halo","Beyonce","190026 79109085"],["Open Arms","Journey","175990 79206590"],["Faithfully","Journey","175989 79206581"],["I Don't Want To Miss A Thing","Aerosmith","193982"],["Purple Rain","Prince","194833 79209628"],["At Last","Etta James","191804 79204172"],["Hallelujah","Jeff Buckley","79141842"],["Un-Break My Heart","Toni Braxton","144301 79213222"],["Vision Of Love","Mariah Carey","144857 79207919"],["Without You","Mariah Carey","192334 79207920"],["The Power Of Love","Celine Dion","191778 79202181"],["I Have Nothing","Whitney Houston","172210 79214185"],["Greatest Love Of All","Whitney Houston","191961 79214183"],["Bleeding Love","Leona Lewis","191837 79207320"],["Easy On Me","Adele","177097"],["Skyfall","Adele","192299 79101164"],["A Natural Woman","Aretha Franklin","79200684"]],"80s":[["Take On Me","A-Ha","174868 79200255"],["Livin' On A Prayer","Bon Jovi","196632 79201578"],["Sweet Child O' Mine","Guns N' Roses","179648 79205167"],["Like A Prayer","Madonna","177257 79153892"],["Billie Jean","Michael Jackson","190107 79208424"],["Every Breath You Take","Police","79165276"],["Jessie's Girl","Rick Springfield","198885 79210141"],["Come On Eileen","Dexys Midnight Runners","194848 79203283"],["Tainted Love","Soft Cell","179577 79211125"],["Pour Some Sugar On Me","Def Leppard","141175 79203213"],["Eye Of The Tiger","Survivor","175602 79211538"],["Material Girl","Madonna","193564 79207822"],["Never Gonna Give You Up","Rick Astley","175280 79210133"],["Footloose","Kenny Loggins","145860 79206894"],["Hit Me With Your Best Shot","Pat Benatar","171301 79163027 79209215"],["Don't You Forget About Me","Simple Minds","195034 79211009"],["Time After Time","Cyndi Lauper","193576 79202895"],["Faith","George Michael","141572 79204809"],["Careless Whisper","George Michael","192391 79135531"],["Sweet Dreams (Are Made Of This)","Eurythmics","141418 79204180"],["Walking On Sunshine","Katrina, The Waves","196033"],["Summer Of '69","Bryan Adams","175212 79201915"],["You Give Love A Bad Name","Bon Jovi","176934 79201589"],["Girls Just Want To Have Fun","Cyndi Lauper","193573 79202891"],["Don't Stop Believin'","Journey","175083 79145725"],["Total Eclipse Of The Heart","Bonnie Tyler","140654 79201617"],["Africa","Toto","193636 79213268"],["Wake Me Up Before You Go-Go","Wham","193998 79214166 79230147"],["Karma Chameleon","Culture Club","141086 79202883"],["Love Is A Battlefield","Pat Benatar","195137 79163031 79209218"],["Heaven Is A Place On Earth","Belinda Carlisle","172163 79200992"],["We Built This City","Starship","79211265"]],"90s":[["Baby One More Time","Britney Spears","174833 79201768"],["Wannabe","Spice Girls","195039 79211207"],["I Want It That Way","Backstreet Boys","190022 79200829"],["No Scrubs","TLC","174607 79208999"],["Waterfalls","TLC","195239 79213075"],["You Oughta Know","Alanis Morissette","144649 79200423"],["Ironic","Alanis Morissette","140182 79200421"],["Torn","Natalie Imbruglia","174861 79208767"],["Say My Name","Destiny's Child","191367 79203276"],["Smells Like Teen Spirit","Nirvana","143135 79208955"],["Wonderwall","Oasis","178182 79209046"],["Zombie","Cranberries","79121191"],["What's Up","4 Non Blondes","143145 79200068"],["My Own Worst Enemy","Lit","79207481"],["Semi Charmed Life","Third Eye Blind","195354 79212933"],["Baby Got Back","Sir Mix-A-Lot","149520 79211023"],["Gangsta's Paradise","Coolio","179771 79120802"],["Creep","Radiohead","177245 79166390"],["Losing My Religion","R.E.M","174867 79209734 79209747"],["Man I Feel Like A Woman","Shania Twain","176859 79210854"],["Genie In A Bottle","Christina Aguilera","194803 79202400"],["Killing Me Softly","Fugees","79204552"],["Mmmbop","Hanson","195123"],["Don't Speak","No Doubt","192253 79208975"],["Just A Girl","No Doubt","79208980"],["Iris","Goo Goo Dolls","175563 79205037"],["Bitter Sweet Symphony","Verve","79183717"],["Basket Case","Green Day","179798 79205116"],["Black Hole Sun","Soundgarden","196312 79211176"],["Kiss Me","Sixpence None The Richer","179274 79211035"],["Believe","Cher","171851 79202307"],["Livin La Vida Loca","Ricky Martin","143480 79168267"]],"2000s to now":[["Mr Brightside","The Killers","154624 175896 178315 79148467 79212442"],["Since U Been Gone","Kelly Clarkson","142223 79206828"],["Toxic","Britney Spears","190111 79201790"],["Crazy In Love","Beyonce","79109061"],["Hey Ya!","OutKast","176836"],["Complicated","Avril Lavigne","194781 79105258"],["Sk8er Boi","Avril Lavigne","179845 79200775"],["Hips Don't Lie","Shakira","143756 79172405"],["Umbrella","Rihanna","79168668"],["Single Ladies (Put A Ring On It)","Beyonce","79201065"],["Bad Romance","Lady Gaga","174825 79149622"],["Poker Face","Lady GaGa","178625 79207102"],["Teenage Dream","Katy Perry","178924 79147032"],["Firework","Katy Perry","191112 79146970"],["Call Me Maybe","Carly Rae Jepsen","190123 79115473"],["Shake It Off","Taylor Swift","193002 79178559"],["Stacy's Mom","Fountains Of Wayne","194970 79204458"],["Sugar, We're Goin Down","Fall Out Boy","177306 194276 79204313"],["Misery Business","Paramore","192090 79209208"],["Truth Hurts","Lizzo","171887 79152280"],["Bad Guy","Billie Eilish","171070 79109506"],["Drivers License","Olivia Rodrigo","175106"],["Flowers","Miley Cyrus","179907"],["As It Was","Harry Styles","179948"],["Levitating","Dua Lipa, DaBaby","174924"],["Good 4 U","Olivia Rodrigo","176075"],["Anti-Hero","Taylor Swift","179367"],["Unwritten","Natasha Bedingfield","143024 79208779"],["Yeah","Usher","145379 79183198"],["Love Story","Taylor Swift","179276 79211743"],["Blank Space","Taylor Swift","192824 79178428"],["22","Taylor Swift","192831 79178404"],["Valerie","Amy Winehouse","79103442"],["Rehab","Amy Winehouse","172215 79200573"],["Shallow","Lady Gaga, Bradley Cooper","199616"],["Espresso[4K]","Sabrina Carpenter","030357"],["Pink Pony Club","Chappell Roan","155208"]],"Country":[["Friends In Low Places","Garth Brooks","170967 79204589"],["Before He Cheats","Carrie Underwood","140821 79202107"],["Jolene","Dolly Parton","171630 79203482"],["9 To 5","Dolly Parton","198879 79203463"],["Take Me Home, Country Roads","John Denver","153359 79206293"],["Tennessee Whiskey","Chris Stapleton","174305 79118404"],["Wagon Wheel","Darius Rucker","191362 79122280"],["Man I Feel Like A Woman","Shania Twain","176859 79210854"],["Any Man Of Mine","Shania Twain","148648 79210836"],["Chattahoochee","Alan Jackson","148279 79200353"],["Fancy","Reba McEntire","79209931"],["Goodbye Earl","Dixie Chicks","141238 79203416"],["Strawberry Wine","Deana Carter","193786 79203166"],["Achy Breaky Heart","Billy Ray Cyrus","194360 79201248"],["Save A Horse (Ride A Cowboy)","Big & Rich","196134 79109278"],["Redneck Woman","Gretchen Wilson","146668 79205145"],["Should've Been A Cowboy","Toby Keith","79213121"],["Family Tradition","Hank Williams","79205260"],["The Gambler","Kenny Rogers","174015 79206936"],["Amarillo By Morning","George Strait","79204825"],["Cruise","Florida Georgia Line","190290 79132693"],["Body Like A Back Road","Sam Hunt","197201 79170892"],["Need You Now","Lady Antebellum","148385 79149570"],["Girl Crush","Little Big Town","193114 79151907"],["The Dance","Garth Brooks","79204582 79204616"],["Ring Of Fire","Johnny Cash","195316 79206437"],["Crazy","Patsy Cline","195593 79209252"],["Stand By Your Man","Tammy Wynette","144963 79211675"],["Boot Scootin' Boogie","Brooks & Dunn","148700 79201817"],["Cowboy Take Me Away","Dixie Chicks","141237 79203412"],["Check Yes Or No","George Strait","174564 79204832"],["Something Like That","Tim McGraw","171196 79213015"]],"Rock":[["Bohemian Rhapsody","Queen","144931 79209678"],["Don't Stop Believin'","Journey","175083 79145725"],["Sweet Child O' Mine","Guns N' Roses","179648 79205167"],["You Shook Me All Night Long","AC/DC","195748 79200192"],["Paradise City","Guns N' Roses","194365 79205164"],["Welcome To The Jungle","Guns N' Roses","194369 79205169"],["Dream On","Aerosmith","199288 79200220"],["Carry On Wayward Son","Kansas","79206679"],["More Than A Feeling","Boston","149465 79201628"],["Hotel California","Eagles","79203749"],["Free Bird","Lynyrd Skynyrd","79207764"],["Sweet Home Alabama","Lynyrd Skynyrd","145862 79207772"],["Born To Run","Bruce Springsteen","145699 79201884"],["Enter Sandman","Metallica","195636 79208370"],["Seven Nation Army","White Stripes","79184856"],["Everlong","Foo Fighters","79204423"],["Under The Bridge","Red Hot Chili Peppers","195655 79210032"],["Jump","Van Halen","198684 79213906"],["We Will Rock You","Queen","143390 79209690"],["Somebody To Love","Queen","177828 79209686"],["We Are The Champions","Queen","145870 79209689"],["Highway To Hell","AC/DC","190785 79200177"],["Don't Stop Me Now","Queen","174606 79165989"],["Living on a Prayer","Bon Jovie","79112248"],["Wanted Dead Or Alive","Bon Jovi","175986 79201588 79206533"],["Here I Go Again","Whitesnake","144533 79214176"],["Barracuda","Heart","79205353"],["Rebel Yell","Billy Idol","194227 79201185"],["American Idiot","Green Day","179796 79137265"],["In The End","Linkin Park","197445 79207432"],["Bring Me To Life","Evanescence","192117 79204192"],["Sugar, We're Goin Down","Fall Out Boy","177306 194276 79204313"]],"Hip-hop and R&B":[["Baby Got Back","Sir Mix-A-Lot","149520 79211023"],["Gangsta's Paradise","Coolio","179771 79120802"],["Lose Yourself","Eminem","175370 79130150"],["Ice Ice Baby","Vanilla Ice","149612 79213953"],["Juicy","The Notorious B.I.G.","148566"],["No Scrubs","TLC","174607 79208999"],["Yeah","Usher","145379 79183198"],["In Da Club","50 Cent","175352 79200078"],["Hot In Herre","Nelly","145969 79160380"],["Get Ur Freak On","Missy Elliott","177865 79208567"],["Jump Around","House Of Pain","179949 79205474"],["Regulate","Warren G, Nate Dogg","144470 79214072"],["California Love","2Pac","196092"],["U Can't Touch This","MC Hammer","142803 79156343"],["Bust A Move","Young MC","79214354"],["Push It","Salt-N-Pepa","171652 79210553"],["Shoop","Salt-N-Pepa","171651 79210554"],["Super Bass","Nicki Minaj","190646 79160920"],["Gold Digger","Kanye West","142120 79146570"],["Hey Ya!","OutKast","176836"],["Doo Wop","Lauryn Hill","142396"],["Let's Get It On","Marvin Gaye","144869 79208166"],["Pony","Ginuwine","79204964"],["The Real Slim Shady","Eminem","148208 79204067"],["Ms Jackson","Outkast","176865 79209115"],["Hypnotize","Notorious BIG","79209013"],["Fantasy","Mariah Carey","144834 79207902"],["No Diggity","Blackstreet","79201334"],["This Is How We Do It","Montell Jordan","194675 79208615"],["Poison","Bell Biv Devoe","79108641"],["Return Of The Mack","Mark Morrison","175898 79207997"],["Family Affair","Mary J Blige","147110 79208196"]],"Spanish":[["Amor Prohibido","Selena","79172078"],["Livin La Vida Loca","Ricky Martin","143480 79168267"],["Despacito","Luis Fonsi, Daddy Yankee, Justin Bieber","79153135"],["La Bamba","Ritchie Valens","79210252"],["Bailando","Enrique Iglesias, Sean Paul","79130665"],["Cielito Lindo","Mariachis Vargas","79154490"],["Besame Mucho","The Beatles","79107674"],["La Bicicleta","Carlos Vives, Shakira","195231"],["Macarena","Los Del Rio","79207672"],["Gasolina","Daddy Yankee","79202916"],["Mi Gente (Span & Fr)","J Balvin & Willy William","79140228"],["Obsesion","Aventura","195268"],["Mariposa Traicionera","Mana","79154227"]]};
+const $=id=>document.getElementById(id);
+const HUES={m:['#DB00A4','#850063'],p:['#9D3CFF','#47008F'],b:['#146AFF','#002F80'],c:['#007F9F','#004E63']},HK=['m','p','b','c'];
+const catHue=c=>HK[Math.max(0,Object.keys(PICKS).indexOf(c))%4];
+function setHue(){document.body.dataset.hue=st.tab==='picks'?catHue(st.cat):st.tab==='mylist'?'b':'m'}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['\u2019]/g,'').replace(/[^\p{L}\p{N} ]+/gu,' ').replace(/\s+/g,' ').trim();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=[],NT=[],NA=[],ready=false;
+let st={tab:'find',q:'',mode:'all',cat:Object.keys(PICKS)[0],limit:60};
+let favs={};
+const FKEY='kod6888.mylist.v1';
+try{favs=JSON.parse(localStorage.getItem(FKEY)||'{}')||{}}catch(e){favs={}}
+function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(e){}}
+const kind=n=>n.length===6?'Video':'Standard';
+const core=t=>norm(t.replace(/[\(\[\{].*?[\)\]\}]/g,' '));
+const EXT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+function hl(text,toks){if(!toks||!toks.length)return esc(text);
+  // highlight by matching normalized tokens against words
+  return text.split(/(\s+)/).map(w=>{const nw=norm(w);return nw&&toks.some(t=>nw.includes(t))?'<mark>'+esc(w)+'</mark>':esc(w)}).join('')}
+const STAR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+function rowHTML(s,toks){const nums=s[2].split(' '),id=nums[0],on=!!favs[id];
+  const chip=(n,two)=>'<span class="num'+(two?' two':'')+'"><span class="k">'+kind(n)+'</span><span class="n">'+n+'</span></span>';
+  const big=a=>a.length?a.reduce((x,y)=>(+y>+x?y:x)):null;
+  const top=[big(nums.filter(n=>n.length===6)),big(nums.filter(n=>n.length!==6))].filter(Boolean);
+  const rest=nums.filter(n=>!top.includes(n));
+  const alt=top.slice(1).map(n=>chip(n,true)).join('')+(rest.length?'<button class="morebtn" aria-expanded="false" aria-label="Show '+rest.length+' older numbers for '+esc(s[0])+'">+'+rest.length+' older</button><span class="extra" hidden>'+rest.map(n=>chip(n,true)).join('')+'</span>':'');
+  const qs=encodeURIComponent(s[0]+(s[1]?' '+s[1]:''));
+  const links='<span class="links"><a href="https://music.youtube.com/search?q='+qs+'" target="_blank" rel="noopener" aria-label="Listen to '+esc(s[0])+' on YouTube Music">Listen'+EXT+'</a><a href="https://www.google.com/search?q='+qs+'%20lyrics" target="_blank" rel="noopener" aria-label="Find lyrics for '+esc(s[0])+'">Lyrics'+EXT+'</a></span>';
+  return '<li class="row"><div class="meta"><div class="t">'+hl(s[0],toks)+'</div>'+(s[1]?'<button class="a" data-artist="'+esc(s[1])+'" aria-label="Show all songs by '+esc(s[1])+'">'+hl(s[1],toks)+'</button>':'')+'</div>'+
+  '<button class="fav" data-id="'+id+'" data-s="'+esc(JSON.stringify(s))+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove from':'Save to')+' My list: '+esc(s[0])+'">'+STAR+'</button>'+
+  '<div class="nums">'+chip(top[0])+alt+links+'</div></li>'}
+function search(){const q=norm(st.q),toks=q?q.split(' '):[];if(!toks.length)return{hits:[],toks};
+  const hits=[];
+  for(let i=0;i<S.length;i++){const t=NT[i],a=NA[i];let ok=true;
+    for(const k of toks){const inT=t.includes(k),inA=a.includes(k);
+      if(st.mode==='title'?!inT:st.mode==='artist'?!inA:!(inT||inA)){ok=false;break}}
+    if(!ok)continue;
+    let sc=4;
+    if(st.mode!=='artist'){if(t===q)sc=0;else if(t.startsWith(q))sc=1;else if(t.includes(q))sc=2}
+    if(st.mode!=='title'&&sc>2){if(a===q)sc=st.mode==='artist'?0:2;else if(a.startsWith(q))sc=3}
+    hits.push([sc,i])}
+  hits.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);return{hits,toks}}
+function renderFind(){const box=$('results'),has=norm(st.q).length>0;
+  if(st.mode==='lyrics'){$('clear').hidden=!st.q;$('start').hidden=true;box.innerHTML='';$('more').hidden=true;if(!$('lyricout').innerHTML)$('status').textContent='Type a few words from the song. Then tap Find the song. It opens a Google search.';return}
+  $('clear').hidden=!st.q;$('start').hidden=has;
+  if(!ready){$('status').textContent=has?'Loading the song list…':'';box.innerHTML='';$('more').hidden=true;return}
+  if(!has){box.innerHTML='';$('status').textContent='';$('more').hidden=true;return}
+  const {hits,toks}=search();
+  $('status').textContent=hits.length?hits.length.toLocaleString()+(hits.length===1?' song':' songs')+' found':'No songs found. Check the spelling, or try fewer words.';
+  box.innerHTML=hits.slice(0,st.limit).map(h=>rowHTML(S[h[1]],toks)).join('');
+  $('more').hidden=hits.length<=st.limit;
+  if(!$('more').hidden)$('more').textContent='Show more ('+(hits.length-st.limit).toLocaleString()+' left)'}
+function renderPicks(){$('cats').innerHTML=Object.keys(PICKS).map(c=>'<button class="chip" style="--ch:'+HUES[catHue(c)][0]+';--chd:'+HUES[catHue(c)][1]+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===st.cat)+'">'+esc(c)+'</button>').join('');
+  $('picklist').innerHTML=(PICKS[st.cat]||[]).map(s=>rowHTML(s)).join('')}
+function renderFavs(){const list=Object.values(favs).sort((a,b)=>a[0].localeCompare(b[0]));
+  $('favlist').innerHTML=list.map(s=>rowHTML(s)).join('');$('myempty').hidden=list.length>0;$('mynote').hidden=!list.length;
+  $('favcount').textContent=list.length?'('+list.length+')':''}
+function show(tab,push){if(!['find','picks','mylist'].includes(tab))tab='find';st.tab=tab;
+  for(const t of ['find','picks','mylist']){$('view-'+t).hidden=t!==tab;$('tab-'+t).setAttribute('aria-selected',t===tab)}
+  setHue();if(tab==='picks')renderPicks();if(tab==='mylist')renderFavs();if(tab==='find')renderFind();
+  if(push){try{if(location.hash!=='#'+tab)location.hash=tab}catch(e){}}}
+let timer;
+$('q').addEventListener('input',e=>{st.q=e.target.value;st.limit=60;clearTimeout(timer);timer=setTimeout(renderFind,120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();if(st.mode==='lyrics')findByLyrics()}});
+$('clear').addEventListener('click',()=>{st.q='';$('q').value='';$('lyricout').innerHTML='';renderFind();$('q').focus()});
+$('more').addEventListener('click',()=>{st.limit+=100;renderFind()});
+$('random').addEventListener('click',()=>{if(!ready)return;const s=S[Math.floor(Math.random()*S.length)];st.q=s[0]+(s[1]?' '+s[1]:'');st.mode='all';setMode();$('q').value=st.q;st.limit=60;renderFind()});
+function setMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
+  const L=st.mode==='lyrics';$('q').placeholder=L?'Words you remember':'Song title or artist';$('lyricgo').hidden=!L;$('lyricout').hidden=!L;if(!L)$('lyricout').innerHTML=''}
+let TI=null,busy=false;
+function titleIndex(){if(TI)return TI;TI=new Map();for(let i=0;i<S.length;i++){const k=core(S[i][0]);const a=TI.get(k);a?a.push(i):TI.set(k,[i])}return TI}
+function lyricFallback(q,why){$('status').textContent='';$('lyricout').innerHTML='<div class="card"><h2>Search the words on Google</h2><p>'+esc(why)+' Find the song title on Google. Then come back and search the title here.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent('"'+q+'" song lyrics')+'">Search these words on Google</a></div>'}
+async function findByLyrics(){const q=st.q.trim();if(busy)return;if(q.length<4){$('status').textContent='Type a few words from the song first.';return}
+  if(!ready){$('status').textContent='Loading the song list…';return}
+  busy=true;$('lyricgo').disabled=true;$('lyricout').innerHTML='';$('status').textContent='Looking for the song…';
+  try{let sample=null;
+    if(window.claude&&window.claude.use){try{sample=await Promise.race([window.claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),20000))])}catch(e){sample=null}}
+    if(!sample){lyricFallback(q,'');return}
+    let out;
+    try{out=await sample.json('Someone at a karaoke bar remembers only these words from a song: "'+q.replace(/["\\]/g,' ').slice(0,200)+'". Which songs is it most likely to be? Give up to 6 well-known candidates, best guess first. Reply with only JSON in this shape: [{"title":"...","artist":"..."}]. Use the common title and the main performing artist. Do not include any lyrics.',{modelTier:'default'})}
+    catch(e){lyricFallback(q,e&&e.code==='rate_limited'?'The lyric helper is busy. Try again in a minute.':'The lyric helper could not answer.');return}
+    if(out&&!Array.isArray(out))out=out.songs||out.candidates||out.results||[];
+    const cands=(out||[]).filter(c=>c&&typeof c.title==='string'&&c.title).slice(0,6);
+    if(!cands.length){lyricFallback(q,'No likely song was found.');return}
+    const idx=titleIndex();let html='',found=0;
+    for(const c of cands){const art=typeof c.artist==='string'?c.artist:'';const na=norm(art);
+      let m=(idx.get(core(c.title))||[]).slice();
+      const am=i=>na&&NA[i]&&(NA[i].includes(na)||na.includes(NA[i]));
+      m.sort((x,y)=>(am(y)?1:0)-(am(x)?1:0)||x-y);m=m.slice(0,am(m[0])?m.filter(am).length>4?4:Math.max(1,m.filter(am).length):3);
+      html+='<h3 class="cand">'+esc(c.title)+(art?' · '+esc(art):'')+'</h3>';
+      if(m.length){found+=m.length;html+='<ul class="list">'+m.map(i=>rowHTML(S[i])).join('')+'</ul>'}
+      else html+='<p class="note">Not in the song list.</p>'}
+    $('status').textContent=found?'Best guesses from Claude. Tap Listen or Lyrics to check.':'Claude found likely songs, but none are in the song list.';
+    $('lyricout').innerHTML=html}
+  finally{busy=false;$('lyricgo').disabled=false}}
+$('lyricgo').addEventListener('click',findByLyrics);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab){show(b.dataset.tab,true);window.scrollTo(0,0)}
+  else if(b.dataset.mode){st.mode=b.dataset.mode;st.limit=60;$('status').textContent='';setMode();renderFind()}
+  else if(b.dataset.cat){st.cat=b.dataset.cat;setHue();renderPicks();const x=document.querySelector('.cats [aria-pressed="true"]');x&&x.scrollIntoView({inline:'center',block:'nearest'})}
+  else if(b.dataset.artist!==undefined){st.q=b.dataset.artist;st.mode='artist';st.limit=60;setMode();$('q').value=st.q;show('find',true);window.scrollTo(0,0)}
+  else if(b.classList.contains('morebtn')){const x=b.nextElementSibling,open=x.hidden;x.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Hide older':'+'+x.children.length+' older'}
+  else if(b.classList.contains('fav')){const id=b.dataset.id;
+    if(favs[id])delete favs[id];else{try{favs[id]=JSON.parse(b.dataset.s)}catch(err){}}
+    saveFavs();const on=!!favs[id];
+    document.querySelectorAll('.fav[data-id="'+id+'"]').forEach(x=>x.setAttribute('aria-pressed',on));
+    if(st.tab==='mylist')renderFavs();else{const n=Object.keys(favs).length;$('favcount').textContent=n?'('+n+')':''}}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)||'find'));
+window.claude?.hot?.snapshot?.(()=>({q:st.q,mode:st.mode,cat:st.cat,tab:st.tab}));
+function start(d){d=d||{};if(d.q){st.q=d.q;$('q').value=d.q}if(d.mode)st.mode=d.mode;if(d.cat&&PICKS[d.cat])st.cat=d.cat;setMode();
+  show(location.hash.slice(1)||d.tab||'find');renderFavs();
+  fetch('songs.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{S=data;NT=new Array(S.length);NA=new Array(S.length);
+    for(let i=0;i<S.length;i++){NT[i]=norm(S[i][0]);NA[i]=norm(S[i][1])}
+    ready=true;$('count').textContent=S.length.toLocaleString()+' songs. October 2024 library.';renderFind()})
+  .catch(()=>{$('count').textContent='The song list did not load. Reload the page to try again.'})}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
