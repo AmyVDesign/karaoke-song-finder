@@ -141,36 +141,35 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </section>
 
 <style>
-.list{list-style:none;margin:8px 0 16px;padding:0}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:12px 0 16px;padding:0}
 #more{margin-bottom:16px}
-.row{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:8px;align-items:start;padding:12px 0;border-bottom:1px solid var(--site-border)}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:8px;row-gap:12px;align-items:start;padding:16px;background:#fff;border:1px solid var(--site-border);border-radius:16px}
 .meta{flex:1;min-width:0}
 .t{font-weight:600;font-size:16px;line-height:24px;overflow-wrap:anywhere}
 .a{display:inline-block;text-align:left;color:var(--site-muted);font-size:14px;line-height:20px;padding:0;text-decoration:underline;text-decoration-color:var(--site-border);text-underline-offset:3px;overflow-wrap:anywhere;position:relative}
 .a::after{content:"";position:absolute;inset:-4px 0 -12px}
 .nums{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.num{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 8px;border-radius:8px;background:var(--h-light);color:var(--h-dark);white-space:nowrap}
+.num{display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 12px 6px;border-radius:12px;background:var(--h-light);color:var(--h-dark);white-space:nowrap}
 .num.two{background:#fff;box-shadow:inset 0 0 0 1px var(--site-border);color:var(--site-text)}
 .n{font-family:var(--mono);font-weight:700;font-size:20px;line-height:24px;letter-spacing:.02em}
 .morebtn{height:32px;padding:0 4px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);position:relative}
 .morebtn::after{content:"";position:absolute;inset:-8px -4px}
 .extra{display:contents}
-.row.art{grid-template-columns:48px 1fr auto;column-gap:12px}
-.disc{display:block;border-radius:12px}
-.hero{position:relative;overflow:hidden;background:var(--h-light);border-radius:16px;padding:16px 120px 16px 16px;margin:4px 0 8px;min-height:104px}
-.hero h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:24px;line-height:32px;margin:4px 0 4px;color:var(--site-text)}
-.hero p{margin:0;font-size:14px;line-height:20px;color:var(--h-dark)}
-.hero svg{position:absolute;right:-28px;top:50%;margin-top:-68px}
-.links{margin-left:auto;display:flex;gap:16px}
-.links a{display:inline-flex;align-items:center;gap:6px;height:32px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
-.links a::after{content:"";position:absolute;inset:-8px -4px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--h-light);border-radius:16px;padding:16px 24px 16px 16px;margin:4px 0 0}
+.hero h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:24px;line-height:32px;margin:4px 0 0;color:var(--site-text)}
+.hero .big{text-align:center;flex:none}
+.hero .big b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:40px;color:var(--h-dark)}
+.hero .big span{display:block;font-weight:700;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark)}
+.links{flex-basis:100%;display:flex;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:var(--h-light);font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;inset:-6px -2px}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #lyricgo{margin-top:12px}
 .cand{font-family:var(--sans);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark);margin:24px 0 0}
-.cand+.list{margin-top:0}
-.k{font-family:var(--sans);font-weight:700;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+.cand+.list{margin-top:8px}
+.k{font-family:var(--sans);font-weight:700;font-size:10px;line-height:14px;letter-spacing:.1em;text-transform:uppercase}
 .num.two .k{color:var(--site-muted)}
-.fav{flex:none;width:48px;height:48px;margin:-4px -12px -4px 0;border-radius:24px;display:grid;place-items:center;color:var(--site-muted)}
+.fav{flex:none;width:48px;height:48px;margin:-12px -12px -12px 0;border-radius:24px;display:grid;place-items:center;color:var(--site-muted)}
 .fav[aria-pressed="true"]{color:var(--h)}
 .fav[aria-pressed="true"] svg{fill:var(--h)}
 mark{background:var(--h-light);color:inherit;border-radius:4px;padding:0}
@@ -195,8 +194,6 @@ function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(e)
 const kind=n=>n.length===6?'Video':'Standard';
 const COL=[['#DB00A4','#FCEEF8'],['#9D3CFF','#F5EEFC'],['#146AFF','#E8F0FC'],['#007F9F','#E9F8FB']];
 const hash=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h};
-function disc(seed,size,ci){const h=hash(seed),c=COL[ci===undefined?h%4:ci],r=h%360;
-  return '<svg class="disc" width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="'+c[1]+'"/><circle cx="24" cy="24" r="19" fill="#111"/><g fill="none" stroke="#fff"><circle cx="24" cy="24" r="15.5" stroke-opacity=".16"/><circle cx="24" cy="24" r="12.5" stroke-opacity=".12"/><circle cx="24" cy="24" r="10" stroke-opacity=".1"/><path d="M24 7.5a16.5 16.5 0 0 1 11.7 4.8" stroke-opacity=".4" stroke-width="1.5" stroke-linecap="round" transform="rotate('+r+' 24 24)"/></g><circle cx="24" cy="24" r="7.5" fill="'+c[0]+'"/><circle cx="24" cy="24" r="4.5" fill="none" stroke="#fff" stroke-opacity=".45"/><circle cx="24" cy="24" r="1.5" fill="'+c[1]+'"/></svg>'}
 const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
 const LYR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11h7M4 16h5"/><circle cx="15.5" cy="17.5" r="2.5"/><path d="M18 17.5V9l3 1.5"/></svg>';
 const core=t=>norm(t.replace(/[\(\[\{].*?[\)\]\}]/g,' '));
@@ -213,7 +210,7 @@ function rowHTML(s,toks,art){const nums=s[2].split(' '),id=nums[0],on=!!favs[id]
   const alt=top.slice(1).map(n=>chip(n,true)).join('')+(rest.length?'<button class="morebtn" aria-expanded="false" aria-label="Show '+rest.length+' older numbers for '+esc(s[0])+'">+'+rest.length+' older</button><span class="extra" hidden>'+rest.map(n=>chip(n,true)).join('')+'</span>':'');
   const qs=encodeURIComponent(s[0]+(s[1]?' '+s[1]:''));
   const links='<span class="links"><a href="https://music.youtube.com/search?q='+qs+'" target="_blank" rel="noopener" aria-label="Listen to '+esc(s[0])+' on YouTube Music">'+PLAY+'Listen</a><a href="https://www.google.com/search?q='+qs+'%20lyrics" target="_blank" rel="noopener" aria-label="Find lyrics for '+esc(s[0])+'">'+LYR+'Lyrics</a></span>';
-  return '<li class="row'+(art?' art':'')+'">'+(art?disc(s[0]+'|'+s[1],48):'')+'<div class="meta"><div class="t">'+hl(s[0],toks)+'</div>'+(s[1]?'<button class="a" data-artist="'+esc(s[1])+'" aria-label="Show all songs by '+esc(s[1])+'">'+hl(s[1],toks)+'</button>':'')+'</div>'+
+  return '<li class="row"><div class="meta"><div class="t">'+hl(s[0],toks)+'</div>'+(s[1]?'<button class="a" data-artist="'+esc(s[1])+'" aria-label="Show all songs by '+esc(s[1])+'">'+hl(s[1],toks)+'</button>':'')+'</div>'+
   '<button class="fav" data-id="'+id+'" data-s="'+esc(JSON.stringify(s))+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove from':'Save to')+' My list: '+esc(s[0])+'">'+STAR+'</button>'+
   '<div class="nums">'+chip(top[0])+alt+links+'</div></li>'}
 function search(){const q=norm(st.q),toks=q?q.split(' '):[];if(!toks.length)return{hits:[],toks};
@@ -238,7 +235,7 @@ function renderFind(){const box=$('results'),has=norm(st.q).length>0;
   $('more').hidden=hits.length<=st.limit;
   if(!$('more').hidden)$('more').textContent='Show more ('+(hits.length-st.limit).toLocaleString()+' left)'}
 function renderPicks(){$('cats').innerHTML=Object.keys(PICKS).map(c=>'<button class="chip" style="--ch:'+HUES[catHue(c)][0]+';--chd:'+HUES[catHue(c)][1]+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===st.cat)+'">'+esc(c)+'</button>').join('');
-  const pk=PICKS[st.cat]||[];$('pickhero').innerHTML='<div class="label">Best picks</div><h2>'+esc(st.cat)+'</h2><p>'+pk.length+' songs on the machine</p>'+disc(st.cat,136,HK.indexOf(catHue(st.cat)));
+  const pk=PICKS[st.cat]||[];$('pickhero').innerHTML='<div><div class="label">Best picks</div><h2>'+esc(st.cat)+'</h2></div><div class="big"><b>'+pk.length+'</b><span>songs</span></div>';
   $('picklist').innerHTML=pk.map(s=>rowHTML(s,null,true)).join('')}
 function renderFavs(){const list=Object.values(favs).sort((a,b)=>a[0].localeCompare(b[0]));
   $('favlist').innerHTML=list.map(s=>rowHTML(s,null,true)).join('');$('myempty').hidden=list.length>0;$('mynote').hidden=!list.length;
