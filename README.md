@@ -5,9 +5,9 @@ A phone app that finds karaoke song numbers fast.
 **Try it:** https://amyvdesign.github.io/karaoke-song-finder/
 
 <p>
-  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick for me card, and a short list of crowd favorites">
+  <img src="docs/home.png" width="260" alt="Home screen with a search box, and a large round microphone button that picks a song">
   <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with song numbers on each card">
-  <img src="docs/best-picks.png" width="260" alt="Song book tab with neon sign buttons and the Duets list as song cards">
+  <img src="docs/best-picks.png" width="260" alt="Song book tab with round list buttons and the Duets list as song cards">
 </p>
 
 ## The short version
@@ -54,17 +54,15 @@ Three things go wrong:
 
 **Dark, because bars are dark.** The first version was light and looked like a document. I looked at other karaoke and music apps. Most of them are dark, with bold color tiles and a clear home screen. The app now has a dark theme and a "Pick for me" button for people who are stuck.
 
-**One theme: karaoke.** I tried cassette mixtapes for the song lists. They were fun, but they were a second idea on top of the first, and the rest of the app did not match. A theme only works if the whole app uses it. This is a karaoke lookup, so everything now comes from karaoke night:
+**One theme: the microphone.** I tried a few fun ideas first: cassette mixtapes, neon signs, paper request slips. Each one was a second idea on top of the app, and the rest of the screen did not match. A theme only works if the whole app uses it. I looked at karaoke apps and bar signs for inspiration, made three mockups, and picked one before building.
 
-- **Neon signs.** The song lists are glowing signs, like the ones on a bar wall.
-- **The title sings.** "Song Finder" fills with color from left to right, the way lyrics light up on a karaoke screen.
-- **Song book.** The lists tab is named after the binders it replaces.
+- **The mic is the home screen.** One large round button with a microphone and soft rings. Tap it and the app picks a song. It is the answer to "I don't know what to sing".
+- **The song book follows the same shape.** Each list is a round button, like the mic. The selected one has the same gradient and glow.
+- **Search stays quiet.** The filter chips show only while you search.
 
-I also tried making each song card look like a paper request slip. On a dark card it did not read as paper, so I took it out.
+**Tabs that connect.** Each tab has one job. Search is for lookup and the mic. The song book holds the lists. My list holds saved songs. Help sits behind a small "?" button.
 
-**Tabs that connect.** Each tab has one job. Search is for lookup, with a few crowd favorites and a button that opens the song book. The song book holds the lists. My list holds saved songs. Help sits behind a small "?" button.
-
-**Color with a job.** The app uses my brand colors. Each Best picks category has its own color, and the song numbers change color with it. You always know which list you are in.
+**Color with a job.** The app uses my brand gradient in two places only: the mic button and the selected item. Song numbers are bright pink so they stand out on the dark cards.
 
 **Numbers are data. Buttons are actions.** In one version the numbers and the buttons were both tinted pills, so they looked the same. Now numbers are plain large text, and only the things you can tap look like buttons.
 
