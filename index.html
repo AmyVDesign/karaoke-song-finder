@@ -126,7 +126,6 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
 <section id="view-picks" role="tabpanel" aria-labelledby="tab-picks" hidden>
   <div class="cats" id="cats" role="group" aria-label="Pick a category"></div>
-  <div class="hero" id="pickhero"></div>
   <ul class="list" id="picklist"></ul>
   <p class="note">Well-known karaoke favorites, chosen by Claude. Every song here is in the KOD-6888 list.</p>
 </section>
@@ -155,11 +154,6 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .morebtn{height:32px;padding:0 4px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);position:relative}
 .morebtn::after{content:"";position:absolute;inset:-8px -4px}
 .extra{display:contents}
-.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--h-light);border-radius:16px;padding:16px 24px 16px 16px;margin:4px 0 0}
-.hero h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:24px;line-height:32px;margin:4px 0 0;color:var(--site-text)}
-.hero .big{text-align:center;flex:none}
-.hero .big b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:40px;color:var(--h-dark)}
-.hero .big span{display:block;font-weight:700;font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark)}
 .links{flex-basis:100%;display:flex;gap:8px}
 .links a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:var(--h-light);font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
 .links a::after{content:"";position:absolute;inset:-6px -2px}
@@ -235,7 +229,7 @@ function renderFind(){const box=$('results'),has=norm(st.q).length>0;
   $('more').hidden=hits.length<=st.limit;
   if(!$('more').hidden)$('more').textContent='Show more ('+(hits.length-st.limit).toLocaleString()+' left)'}
 function renderPicks(){$('cats').innerHTML=Object.keys(PICKS).map(c=>'<button class="chip" style="--ch:'+HUES[catHue(c)][0]+';--chd:'+HUES[catHue(c)][1]+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===st.cat)+'">'+esc(c)+'</button>').join('');
-  const pk=PICKS[st.cat]||[];$('pickhero').innerHTML='<div><div class="label">Best picks</div><h2>'+esc(st.cat)+'</h2></div><div class="big"><b>'+pk.length+'</b><span>songs</span></div>';
+  const pk=PICKS[st.cat]||[];
   $('picklist').innerHTML=pk.map(s=>rowHTML(s,null,true)).join('')}
 function renderFavs(){const list=Object.values(favs).sort((a,b)=>a[0].localeCompare(b[0]));
   $('favlist').innerHTML=list.map(s=>rowHTML(s,null,true)).join('');$('myempty').hidden=list.length>0;$('mynote').hidden=!list.length;
