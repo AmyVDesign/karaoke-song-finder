@@ -155,7 +155,8 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .morebtn::after{content:"";position:absolute;inset:-8px -4px}
 .extra{display:contents}
 .links{flex-basis:100%;display:flex;gap:8px;margin-top:4px}
-.links a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;background:var(--h-light);font-size:15px;line-height:20px;font-weight:600;color:var(--h-dark);text-decoration:none}
+.links a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:var(--h-light);font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;inset:-6px -2px}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #lyricgo{margin-top:12px}
 .cand{font-family:var(--sans);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark);margin:24px 0 0}
@@ -186,8 +187,8 @@ function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(e)
 const kind=n=>n.length===6?'Video':'Standard';
 const COL=[['#DB00A4','#FCEEF8'],['#9D3CFF','#F5EEFC'],['#146AFF','#E8F0FC'],['#007F9F','#E9F8FB']];
 const hash=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h};
-const PLAY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
-const LYR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11h7M4 16h5"/><circle cx="15.5" cy="17.5" r="2.5"/><path d="M18 17.5V9l3 1.5"/></svg>';
+const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
+const LYR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11M4 11h7M4 16h5"/><circle cx="15.5" cy="17.5" r="2.5"/><path d="M18 17.5V9l3 1.5"/></svg>';
 const core=t=>norm(t.replace(/[\(\[\{].*?[\)\]\}]/g,' '));
 const EXT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 function hl(text,toks){if(!toks||!toks.length)return esc(text);
