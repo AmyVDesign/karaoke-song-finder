@@ -5,7 +5,7 @@ A phone app that finds karaoke song numbers fast.
 **Try it:** https://amyvdesign.github.io/karaoke-song-finder/
 
 <p>
-  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick a song for me card, and a Browse grid of color tiles">
+  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick a song for me card, and a grid of mixtape cassettes">
   <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with song numbers on each card">
   <img src="docs/best-picks.png" width="260" alt="Best picks tab showing the Duets list as song cards">
 </p>
@@ -52,7 +52,9 @@ Three things go wrong:
 
 **Honest labels.** The numbers come in two kinds. The 6-digit numbers look like the music video versions. The 8-digit numbers look like standard karaoke tracks. I labeled them "Video" and "Standard". My first label for the second kind was "Karaoke", but both kinds are karaoke, so that label was wrong. The app also says that these labels are not confirmed on the machine yet.
 
-**Dark, because bars are dark.** The first version was light and looked like a document. I looked at other karaoke and music apps. Most of them are dark, with bold color tiles and a clear home screen. The app now has a dark theme, a Browse grid, and a "Pick a song for me" card for people who are stuck.
+**Dark, because bars are dark.** The first version was light and looked like a document. I looked at other karaoke and music apps. Most of them are dark, with bold color tiles and a clear home screen. The app now has a dark theme and a "Pick a song for me" card for people who are stuck.
+
+**Mixtapes.** Each Best picks list is a cassette tape with spinning reels. A mixtape is a hand-picked list of songs, so the picture explains the feature. My portfolio site has a folder that opens when you scroll, and I wanted the same kind of playful object here.
 
 **Color with a job.** The app uses my brand colors. Each Best picks category has its own color, and the song numbers change color with it. You always know which list you are in.
 
