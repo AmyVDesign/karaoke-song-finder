@@ -7,7 +7,7 @@ A phone app that finds karaoke song numbers fast.
 <p>
   <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick for me card, and a short list of crowd favorites">
   <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with song numbers on each card">
-  <img src="docs/best-picks.png" width="260" alt="Song book tab with neon sign buttons and the Duets list as request slip cards">
+  <img src="docs/best-picks.png" width="260" alt="Song book tab with neon sign buttons and the Duets list as song cards">
 </p>
 
 ## The short version
@@ -56,10 +56,11 @@ Three things go wrong:
 
 **One theme: karaoke.** I tried cassette mixtapes for the song lists. They were fun, but they were a second idea on top of the first, and the rest of the app did not match. A theme only works if the whole app uses it. This is a karaoke lookup, so everything now comes from karaoke night:
 
-- **Request slips.** Each song card looks like the paper slip you hand to the host, with a tear line above the song number.
 - **Neon signs.** The song lists are glowing signs, like the ones on a bar wall.
 - **The title sings.** "Song Finder" fills with color from left to right, the way lyrics light up on a karaoke screen.
 - **Song book.** The lists tab is named after the binders it replaces.
+
+I also tried making each song card look like a paper request slip. On a dark card it did not read as paper, so I took it out.
 
 **Tabs that connect.** Each tab has one job. Search is for lookup, with a few crowd favorites and a button that opens the song book. The song book holds the lists. My list holds saved songs. Help sits behind a small "?" button.
 
