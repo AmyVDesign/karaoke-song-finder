@@ -5,9 +5,9 @@ A phone app that finds karaoke song numbers fast.
 **Try it:** https://amyvdesign.github.io/karaoke-song-finder/
 
 <p>
-  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick for me card, and a row of mixtape cassettes">
+  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick for me card, and a short list of crowd favorites">
   <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with song numbers on each card">
-  <img src="docs/best-picks.png" width="260" alt="Best picks tab showing the Duets list as song cards">
+  <img src="docs/best-picks.png" width="260" alt="Mixtapes tab with a row of cassette tapes and the Duets list as song cards">
 </p>
 
 ## The short version
@@ -55,6 +55,8 @@ Three things go wrong:
 **Dark, because bars are dark.** The first version was light and looked like a document. I looked at other karaoke and music apps. Most of them are dark, with bold color tiles and a clear home screen. The app now has a dark theme and a "Pick a song for me" card for people who are stuck.
 
 **Fun, then calm.** My first fun version had eleven bright cassettes, a glass card, and color on every control. It was too busy. I kept the idea and cut the noise: one row of tapes, color only on the tape label, and grey controls.
+
+**Tabs that connect.** An early home screen showed the tapes on the Search tab, but tapping one jumped to another tab. That felt broken. Now the tapes live in the Mixtapes tab, where they pick the list. The home screen shows a few crowd favorites with a "See all mixtapes" button, so the path between tabs is clear. Help moved to a small "?" button.
 
 **Mixtapes.** Each Best picks list is a cassette tape. The tapes sit in one row that you swipe, and the reels spin when you press one. A mixtape is a hand-picked list of songs, so the picture explains the feature. My portfolio site has a folder that opens when you scroll, and I wanted the same kind of playful object here.
 
