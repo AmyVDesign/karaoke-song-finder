@@ -147,22 +147,20 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .t{font-weight:600;font-size:16px;line-height:24px;overflow-wrap:anywhere}
 .a{display:inline-block;text-align:left;color:var(--site-muted);font-size:14px;line-height:20px;padding:0;text-decoration:underline;text-decoration-color:var(--site-border);text-underline-offset:3px;overflow-wrap:anywhere;position:relative}
 .a::after{content:"";position:absolute;inset:-4px 0 -12px}
-.nums{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.num{display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 12px 6px;border-radius:12px;background:var(--h-light);color:var(--h-dark);white-space:nowrap}
-.num.two{background:#fff;box-shadow:inset 0 0 0 1px var(--site-border);color:var(--site-text)}
-.n{font-family:var(--mono);font-weight:700;font-size:20px;line-height:24px;letter-spacing:.02em}
-.morebtn{height:32px;padding:0 4px;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);position:relative}
+.nums{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px}
+.num{display:inline-flex;flex-direction:column;align-items:flex-start;color:var(--h-dark);white-space:nowrap}
+.num.two{color:var(--site-text)}
+.n{font-family:var(--mono);font-weight:700;font-size:24px;line-height:28px;letter-spacing:.02em}
+.morebtn{flex-basis:100%;text-align:left;height:28px;padding:0;font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:underline;text-underline-offset:3px;position:relative}
 .morebtn::after{content:"";position:absolute;inset:-8px -4px}
 .extra{display:contents}
-.links{flex-basis:100%;display:flex;gap:8px}
-.links a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:18px;background:var(--h-light);font-size:14px;line-height:20px;font-weight:500;color:var(--h-dark);text-decoration:none;position:relative}
-.links a::after{content:"";position:absolute;inset:-6px -2px}
+.links{flex-basis:100%;display:flex;gap:8px;margin-top:4px}
+.links a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;background:var(--h-light);font-size:15px;line-height:20px;font-weight:600;color:var(--h-dark);text-decoration:none}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #lyricgo{margin-top:12px}
 .cand{font-family:var(--sans);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--h-dark);margin:24px 0 0}
 .cand+.list{margin-top:8px}
-.k{font-family:var(--sans);font-weight:700;font-size:10px;line-height:14px;letter-spacing:.1em;text-transform:uppercase}
-.num.two .k{color:var(--site-muted)}
+.k{font-family:var(--sans);font-weight:700;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--site-muted)}
 .fav{flex:none;width:48px;height:48px;margin:-12px -12px -12px 0;border-radius:24px;display:grid;place-items:center;color:var(--site-muted)}
 .fav[aria-pressed="true"]{color:var(--h)}
 .fav[aria-pressed="true"] svg{fill:var(--h)}
