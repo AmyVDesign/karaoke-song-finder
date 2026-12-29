@@ -5,9 +5,9 @@ A phone app that finds karaoke song numbers fast.
 **Try it:** https://amyvdesign.github.io/karaoke-song-finder/
 
 <p>
-  <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with a song number under each song">
-  <img src="docs/best-picks.png" width="260" alt="Best picks tab with category chips and a list of crowd favorites">
-  <img src="docs/numbers.png" width="260" alt="One song with its newest numbers shown and its older numbers opened">
+  <img src="docs/home.png" width="260" alt="Home screen with a search box, a Pick a song for me card, and a Browse grid of color tiles">
+  <img src="docs/search.png" width="260" alt="Search results for the words dont stop, with song numbers on each card">
+  <img src="docs/best-picks.png" width="260" alt="Best picks tab showing the Duets list as song cards">
 </p>
 
 ## The short version
@@ -52,7 +52,11 @@ Three things go wrong:
 
 **Honest labels.** The numbers come in two kinds. The 6-digit numbers look like the music video versions. The 8-digit numbers look like standard karaoke tracks. I labeled them "Video" and "Standard". My first label for the second kind was "Karaoke", but both kinds are karaoke, so that label was wrong. The app also says that these labels are not confirmed on the machine yet.
 
+**Dark, because bars are dark.** The first version was light and looked like a document. I looked at other karaoke and music apps. Most of them are dark, with bold color tiles and a clear home screen. The app now has a dark theme, a Browse grid, and a "Pick a song for me" card for people who are stuck.
+
 **Color with a job.** The app uses my brand colors. Each Best picks category has its own color, and the song numbers change color with it. You always know which list you are in.
+
+**Numbers are data. Buttons are actions.** In one version the numbers and the buttons were both tinted pills, so they looked the same. Now numbers are plain large text, and only the things you can tap look like buttons.
 
 ## How I worked with AI
 
