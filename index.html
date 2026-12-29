@@ -108,11 +108,10 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <div id="lyricout" hidden></div>
   <button class="btn ghost" id="more" hidden>Show more</button>
   <div id="start">
-    <div class="surprise"><div class="glass">
-      <div class="label">Not sure what to sing?</div>
-      <h2>Let the app pick</h2>
-      <button class="btn" id="random">Pick a song for me</button>
-    </div></div>
+    <div class="surprise">
+      <p>Not sure what to sing?</p>
+      <button class="btn" id="random">Pick for me</button>
+    </div>
     <ul class="list" id="featured"></ul>
     <h2 class="sec">Mixtapes</h2>
     <div class="tiles" id="tiles"></div>
@@ -183,31 +182,32 @@ mark{background:var(--h-light);color:inherit;border-radius:4px;padding:0}
 body{color-scheme:dark}
 h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
 .bar{background:rgba(17,17,17,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.searchbox input{background:var(--site-bg-alt);color:#fff}
-.chip{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
-.chip[aria-pressed="true"]{background:var(--h);border-color:var(--h);color:#fff}
+.searchbox input{background:var(--site-bg-alt);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.searchbox input:focus{border-color:var(--h);outline:none;box-shadow:0 0 0 2px var(--h)}
+.chip{background:transparent;border-color:rgba(255,255,255,.2);color:var(--site-muted)}
+.chip[aria-pressed="true"]{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.14);color:#fff}
+.cats .chip[aria-pressed="true"]{background:var(--ch);border-color:var(--ch)}
 .cats .chip{color:#fff}
 .card,.row{background:var(--site-bg-alt);border-color:var(--site-border)}
 .num{color:var(--h)}
 .num.two{color:#fff}
 mark{color:#fff}
 .btn.ghost{color:#fff}
-.surprise{position:relative;overflow:hidden;border-radius:20px;padding:12px;margin-top:16px;background:radial-gradient(circle at 20% 30%,#DB00A4 0,transparent 55%),radial-gradient(circle at 85% 15%,#146AFF 0,transparent 55%),radial-gradient(circle at 60% 95%,#20E3FF 0,transparent 50%),radial-gradient(circle at 10% 90%,#9D3CFF 0,transparent 55%),#9D3CFF;background-size:220% 220%,200% 200%,240% 240%,200% 200%,auto;animation:liquid 14s ease-in-out infinite alternate}
-@keyframes liquid{0%{background-position:0% 0%,100% 0%,50% 100%,0% 100%,0 0}50%{background-position:60% 40%,30% 60%,100% 30%,60% 20%,0 0}100%{background-position:100% 80%,0% 100%,10% 0%,100% 60%,0 0}}
-.glass{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:16px}
-.glass .label{color:#850063}
-.glass h2{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:26px;line-height:32px;margin:4px 0 12px;color:#111}
-.glass .btn{width:auto}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
-.tape{position:relative;display:block;width:100%;aspect-ratio:160/100;border-radius:10px;transition:transform .15s ease}
+.surprise{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:16px;padding:12px 12px 12px 16px;margin-top:16px;background:radial-gradient(circle at 15% 30%,#DB00A4 0,transparent 60%),radial-gradient(circle at 90% 20%,#146AFF 0,transparent 60%),#9D3CFF;background-size:220% 220%,200% 200%,auto;animation:liquid 16s ease-in-out infinite alternate}
+@keyframes liquid{0%{background-position:0% 0%,100% 0%,0 0}100%{background-position:100% 80%,0% 100%,0 0}}
+.surprise p{margin:0;font-weight:600;font-size:16px;line-height:20px;color:#fff}
+.surprise .btn{width:auto;flex:none;height:40px;padding:0 16px;background:#fff;color:#111}
+.tiles{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;margin:0 -16px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:16px}
+.tiles::-webkit-scrollbar{display:none}
+.tape{position:relative;flex:none;width:136px;aspect-ratio:160/100;border-radius:10px;scroll-snap-align:start;transition:transform .15s ease}
 .tape:active{transform:scale(.96) rotate(-1.5deg)}
 .tape svg{display:block;width:100%;height:100%}
-.tape .ttl{position:absolute;left:11%;right:11%;top:12%;height:26%;display:flex;align-items:center;font-weight:700;font-size:13px;line-height:14px;color:#111;text-align:left}
-.reel{animation:spin 7s linear infinite;transform-box:fill-box;transform-origin:center}
-.tape:nth-child(even) .reel{animation-duration:9s}
+.tape .ttl{position:absolute;left:10%;right:10%;top:9%;height:30%;display:flex;align-items:center;font-weight:700;font-size:13px;line-height:14px;color:#fff;text-align:left}
+.reel{transform-box:fill-box;transform-origin:center}
+.tape:active .reel,.tape:hover .reel{animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #featured:empty{display:none}
-.sec{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:22px;line-height:28px;margin:24px 0 12px}
+.sec{font-family:var(--sans);font-weight:700;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--site-muted);margin:24px 0 12px}
 .tips{margin-top:24px;border-top:1px solid var(--site-border);padding-top:12px}
 .tips summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:14px;color:var(--site-muted);cursor:pointer}
 .tips p{margin:0 0 8px;font-size:14px;line-height:20px;color:var(--site-muted)}
@@ -285,10 +285,10 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();if(st.
 $('clear').addEventListener('click',()=>{st.q='';$('q').value='';$('lyricout').innerHTML='';renderFind();$('q').focus()});
 $('more').addEventListener('click',()=>{st.limit+=100;renderFind()});
 const ALLPICKS=[...new Map(Object.values(PICKS).flat().map(x=>[x[0]+'|'+x[1],x])).values()];
-$('random').addEventListener('click',()=>{const x=ALLPICKS[Math.floor(Math.random()*ALLPICKS.length)];$('featured').innerHTML=rowHTML(x);$('random').textContent='Pick another';});
-const REEL=(x)=>'<g class="reel"><circle cx="'+x+'" cy="51" r="8" fill="#fff"/><circle cx="'+x+'" cy="51" r="2.6" fill="#111"/><path d="M'+x+' 43.6v3.4M'+(x-6.4)+' 54.7l2.9-1.7M'+(x+6.4)+' 54.7l-2.9-1.7" stroke="#111" stroke-width="2" stroke-linecap="round"/></g>';
+$('random').addEventListener('click',()=>{const x=ALLPICKS[Math.floor(Math.random()*ALLPICKS.length)];$('featured').innerHTML=rowHTML(x);$('random').textContent='Another';});
+const REEL=(x)=>'<g class="reel"><circle cx="'+x+'" cy="69" r="8" fill="#fff"/><circle cx="'+x+'" cy="69" r="2.6" fill="#111"/><path d="M'+x+' 61.6v3.4M'+(x-6.4)+' 72.7l2.9-1.7M'+(x+6.4)+' 72.7l-2.9-1.7" stroke="#111" stroke-width="2" stroke-linecap="round"/></g>';
 function tape(c){const col=HUES[catHue(c)][0];
-  return '<button class="tape" data-cat="'+esc(c)+'" aria-label="'+esc(c)+' mixtape"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="1" y="1" width="158" height="98" rx="10" fill="'+col+'"/><rect x="1" y="1" width="158" height="98" rx="10" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><rect x="10" y="9" width="140" height="58" rx="6" fill="#FDFCFA"/><rect x="10" y="40" width="140" height="4" fill="'+col+'"/><rect x="10" y="46" width="140" height="2" fill="#111"/><rect x="40" y="39" width="80" height="24" rx="12" fill="#111"/><rect x="66" y="45" width="28" height="12" rx="2" fill="#3a3a3a"/>'+REEL(56)+REEL(104)+'<path d="M40 99l7-22h66l7 22z" fill="rgba(0,0,0,.28)"/><circle cx="58" cy="89" r="2.2" fill="rgba(255,255,255,.7)"/><circle cx="102" cy="89" r="2.2" fill="rgba(255,255,255,.7)"/><circle cx="8" cy="8" r="1.8" fill="rgba(255,255,255,.7)"/><circle cx="152" cy="8" r="1.8" fill="rgba(255,255,255,.7)"/><circle cx="8" cy="92" r="1.8" fill="rgba(255,255,255,.7)"/><circle cx="152" cy="92" r="1.8" fill="rgba(255,255,255,.7)"/></svg><span class="ttl">'+esc(c)+'</span></button>'}
+  return '<button class="tape" data-cat="'+esc(c)+'" aria-label="'+esc(c)+' mixtape"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="1" y="1" width="158" height="98" rx="10" fill="#1C1C1C" stroke="rgba(255,255,255,.16)" stroke-width="2"/><rect x="9" y="8" width="142" height="34" rx="5" fill="'+col+'"/><rect x="40" y="56" width="80" height="26" rx="13" fill="#000"/>'+REEL(56)+REEL(104)+'</svg><span class="ttl">'+esc(c)+'</span></button>'}
 $('tiles').innerHTML=Object.keys(PICKS).map(tape).join('');
 function setMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
   const L=st.mode==='lyrics';$('q').placeholder=L?'Words you remember':'Song title or artist';$('lyricgo').hidden=!L;$('lyricout').hidden=!L;if(!L)$('lyricout').innerHTML=''}
